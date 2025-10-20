@@ -435,7 +435,8 @@ class Source(Traversable, metaclass=abc.ABCMeta):
     @property
     @abc.abstractmethod
     def name(self) -> str:
-        raise NotImplementedError()
+        """TODO: Implement this function"""
+        pass
 
     @property
     def kind(self) -> StreamType:
