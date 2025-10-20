@@ -29,9 +29,6 @@ class Filter(base.Node, Params):
         """ Formats filter args as k=v pairs separated by colon."""
         args = self.as_pairs()
         result = []
-        for key, value in args:
-            if key and value:
-                result.append(f'{key}={value}')
         return ':'.join(result)
 
 
