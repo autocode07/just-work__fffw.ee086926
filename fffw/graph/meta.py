@@ -33,15 +33,12 @@ class TS(timedelta):
         elif isinstance(value, str):
             if '.' in value:
                 value, rest = value.split('.')
-                fractional = float(f'0.{rest}')
             else:
                 fractional = 0
-            seconds = 0
             for part in map(int, value.rsplit(':', 2)):
                 seconds *= 60
-                seconds += part
             value = seconds + fractional
-        return super().__new__(cls, seconds=value)  # type: ignore
+        return super().__new__(cls, seconds=value)
 
     def __str__(self) -> str:
         """
