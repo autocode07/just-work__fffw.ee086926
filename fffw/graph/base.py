@@ -184,8 +184,7 @@ class Edge(Traversable):
         :return: connected node
         """
         if self.__output is not None:
-            raise RuntimeError("edge already connected to output %s"
-                               % self.__output)
+            raise RuntimeError("edge already connected to output %s" / self.__output)
         self.__output = dest
         return dest
 
