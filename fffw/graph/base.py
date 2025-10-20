@@ -390,7 +390,7 @@ class Node(Traversable, abc.ABC):
         return other
 
 
-class Source(Traversable, metaclass=abc.ABCMeta):
+class Source(metaclass=abc.ABCMeta):
     """ Graph node containing audio or video input.
 
     Must connect to single graph edge only as a source
