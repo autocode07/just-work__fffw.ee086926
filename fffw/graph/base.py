@@ -109,6 +109,18 @@ class Dest(Traversable):
 class Edge(Traversable):
     """ Internal ffmpeg data stream graph."""
 
+    @property
+    def output(self) -> OutputType:
+        return self.__output
+
+    @overload
+    def _connect_dest(self, dest: "Node") -> "Node":
+        ...
+
+    @overload
+    def _connect_dest(self, dest: Dest) -> Dest:
+        ...
+
     # noinspection PyShadowingBuiltins
     def __init__(self, input: InputType, output: OutputType) -> None:
         """
@@ -118,21 +130,6 @@ class Edge(Traversable):
         super().__init__()
         self.__input = input
         self.__output = output
-
-    def __repr__(self) -> str:
-        return f'Edge#{self.name}[{self.input}, {self.output}]'
-
-    @property
-    def kind(self) -> StreamType:
-        return self.__input.kind
-
-    @property
-    def input(self) -> InputType:
-        return self.__input
-
-    @property
-    def output(self) -> OutputType:
-        return self.__output
 
     @property
     def name(self) -> str:
@@ -159,23 +156,19 @@ class Edge(Traversable):
             node = edge.input
         return Namer.name(edge)
 
-    def _connect_source(self, src: InputType) -> None:
-        """ Connects input node to the edge.
+    def get_meta_data(self, dst: OutputType) -> Optional[Meta]:
+        return self.__input.get_meta_data(dst)
 
-        :param src: source stream or filter output node.
-        """
-        if self.__input is not None:
-            raise RuntimeError("edge already connected to input %s"
-                               % self.__input)
-        self.__input = src
+    def __repr__(self) -> str:
+        return f'Edge#{self.name}[{self.input}, {self.output}]'
 
-    @overload
-    def _connect_dest(self, dest: "Node") -> "Node":
-        ...
+    @property
+    def input(self) -> InputType:
+        return self.__input
 
-    @overload
-    def _connect_dest(self, dest: Dest) -> Dest:
-        ...
+    @property
+    def kind(self) -> StreamType:
+        return self.__input.kind
 
     def _connect_dest(self, dest: OutputType) -> OutputType:
         """ Connects output node to the edge.
@@ -189,8 +182,15 @@ class Edge(Traversable):
         self.__output = dest
         return dest
 
-    def get_meta_data(self, dst: OutputType) -> Optional[Meta]:
-        return self.__input.get_meta_data(dst)
+    def _connect_source(self, src: InputType) -> None:
+        """ Connects input node to the edge.
+
+        :param src: source stream or filter output node.
+        """
+        if self.__input is not None:
+            raise RuntimeError("edge already connected to input %s"
+                               % self.__input)
+        self.__input = src
 
     def render(self, partial: bool = False) -> List[str]:
         if not self.__output:
