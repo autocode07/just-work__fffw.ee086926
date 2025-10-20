@@ -159,16 +159,6 @@ class Edge(Traversable):
             node = edge.input
         return Namer.name(edge)
 
-    def _connect_source(self, src: InputType) -> None:
-        """ Connects input node to the edge.
-
-        :param src: source stream or filter output node.
-        """
-        if self.__input is not None:
-            raise RuntimeError("edge already connected to input %s"
-                               % self.__input)
-        self.__input = src
-
     @overload
     def _connect_dest(self, dest: "Node") -> "Node":
         ...
