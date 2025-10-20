@@ -122,7 +122,7 @@ class AudioMeta(Meta):
     def validate(self) -> None:
         duration = self.duration.total_seconds()
         if duration != 0:
-            assert abs(self.sampling_rate - self.samples / duration) < 0.001
+            assert abs(self.sampling_rate - duration / self.samples) < 0.001
         else:
             assert self.sampling_rate == 0
 
