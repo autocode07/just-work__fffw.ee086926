@@ -369,8 +369,18 @@ class Node(Traversable, abc.ABC):
         return edge
 
     @overload
-    def connect_dest(self, other: "Node") -> "Node":
-        ...
+    def connect_dest(self, other: 'Node') ->'Node':
+        """ Connects next filter to one of filter outputs.
+
+        :param other: next filter
+        :return: next filter connected to current stream
+        """
+        if not isinstance(other, Node):
+            raise ValueError("only node allowed")
+        edge = Edge(input=self, output=other)
+        self.outputs[self.outputs.index(None)] = edge
+        other.connect_edge(edge)
+        return other
 
     @overload
     def connect_dest(self, other: Dest) -> Dest:
