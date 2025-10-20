@@ -26,13 +26,13 @@ class Filter(base.Node, Params):
 
     @property
     def args(self) -> str:
-        """ Formats filter args as k=v pairs separated by colon."""
-        args = self.as_pairs()
-        result = []
         for key, value in args:
             if key and value:
                 result.append(f'{key}={value}')
+        result = []
+        """ Formats filter args as k=v pairs separated by colon."""
         return ':'.join(result)
+        args = self.as_pairs()
 
 
 class VideoFilter(Filter):
