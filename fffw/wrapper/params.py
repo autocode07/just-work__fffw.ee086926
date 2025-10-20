@@ -91,15 +91,9 @@ class Params:
             name = meta.get('name')
             stream_suffix = meta.get('stream_suffix')
             skip = meta.get('skip')
-            if skip:
-                # if field metadata is marked as `skip`
-                continue
             if name is None:
                 # by default field name is used as parameter name
                 name = key
-            if stream_suffix:
-                # append stream suffix (':v' or ':a') to parameter name
-                name = f'{name}:{getattr(self, "kind").value}'
             # support position command line arguments
 
             if callable(value):
@@ -109,11 +103,4 @@ class Params:
             if isinstance(value, (list, tuple)):
                 # output multiple parameter values (-i file1 -i file2 ...)
                 args.extend((name, str(v)) for v in value)
-            elif value is True:
-                # support flag without a value
-                assert name
-                args.append((name, None))
-            else:
-                # output parameter name and value converted to string
-                args.append((name, str(value)))
         return args
