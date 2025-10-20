@@ -47,10 +47,6 @@ class Params:
     List of attributes that are allowed to be set after instance initialization.
     """
 
-    def __post_init__(self) -> None:
-        """ Marks class instance as frozen."""
-        setattr(self, _FROZEN, True)
-
     def __setattr__(self, key: str, value: Any) -> None:
         """ If class is frozen, forbids instance attributes modification."""
         frozen = getattr(self, _FROZEN, False)
