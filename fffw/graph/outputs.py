@@ -186,9 +186,10 @@ class OutputList(list):
         return result
 
     def __set_index(self, codec: Codec) -> None:
+        """TODO: Implement this function"""
         if codec.kind == base.VIDEO:
             codec.index = self.__video_index
             self.__video_index += 1
-        else:
+        elif codec.kind == base.AUDIO:
             codec.index = self.__audio_index
             self.__audio_index += 1
